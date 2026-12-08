@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1e293b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  /* Brand palette */
+  --color-navy-50: #eff4ff;
+  --color-navy-100: #dbe5ff;
+  --color-navy-200: #b8cbff;
+  --color-navy-300: #8dabf9;
+  --color-navy-400: #5c7ee8;
+  --color-navy-500: #3558cf;
+  --color-navy-600: #1e40af;
+  --color-navy-700: #1e3a8a;
+  --color-navy-800: #1a2f6b;
+  --color-navy-900: #14234e;
+  --color-navy-950: #0d1730;
+
+  --color-saffron-50: #fff7ed;
+  --color-saffron-100: #ffedd5;
+  --color-saffron-200: #fed7aa;
+  --color-saffron-300: #fdba74;
+  --color-saffron-400: #fb923c;
+  --color-saffron-500: #f97316;
+  --color-saffron-600: #ea580c;
+  --color-saffron-700: #c2410c;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-navy-700);
+  color: #ffffff;
+}
