@@ -1,16 +1,23 @@
-// TODO: PENDING — replace with client data from the SYA Facebook page.
-// Central site config: organization name, mission, contact details.
+// Central site config: organization name, mission, contact, and socials.
+// Copy is written in a warm, first-person voice so the site reads like
+// the community, not a template.
 
 export const site = {
   name: "Sikh Youth of America",
   shortName: "SYA",
   tagline:
-    "Uniting Sikh youth across America through service, leadership, and community.",
+    "Young Sikhs across America, coming together to serve, lead, and keep our faith alive.",
   mission:
-    "Sikh Youth of America empowers the next generation of Sikhs to serve, lead, and uplift their communities — grounded in the values of seva, humility, and truth.",
+    "We're a group of young Sikhs who believe seva isn't a word on a poster — it's how we show up. Every project, every gathering, every late night planning a food drive, we're building a community that our elders started and our kids will carry forward.",
   aboutSummary:
-    "SYA is a nationwide network of young Sikhs who organize, volunteer, and build community wherever they live. From large regional gatherings to local seva days, we turn values into action.",
+    "SYA is where the young ones of the Sikh community meet up — not just to celebrate, but to do the work. We organize seva, mentor newer generations, and make sure that where you live in America, you never have to be the only Sikh on your campus.",
+  contactNote:
+    "Want to say hi, ask about volunteering, or share a project idea? Drop us a line — we read every message.",
   email: "hello@sikhyouthofamerica.org",
   phone: "+1 (555) 000-0000",
   location: "United States",
+  socials: {
+    facebook: "https://www.facebook.com/people/Sikh-youth-of-America/",
+    instagram: "https://www.instagram.com/sikhyouthofamerica",
+  },
 } as const;

@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/Button";
 import { navLinks } from "@/data/nav";
-import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -15,38 +14,40 @@ export function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on navigation.
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  // Over the deep-blue hero (top of home, menu closed) the bar is transparent
+  // and links read white. Once scrolled — or when the mobile menu is open —
+  // the bar turns solid white and everything inverts to dark-on-white.
+  const overHero = !scrolled && !open && pathname === "/";
+
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b transition-colors",
-        scrolled
-          ? "border-slate-200/70 bg-white/80 backdrop-blur-md"
-          : "border-transparent bg-transparent",
+        "sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-300",
+        overHero
+          ? "border-b border-transparent bg-transparent"
+          : "border-b border-slate-200/80 bg-white/90 shadow-[0_4px_24px_-12px_rgba(15,23,42,0.18)] backdrop-blur-xl",
       )}
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6 lg:h-[72px]"
       >
         <Link
           href="/"
-          className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+          aria-label="Sikh Youth of America — home"
+          className="rounded-lg transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          <Logo size={40} />
-          <span className="text-[15px] font-semibold tracking-tight text-slate-900">
-            {site.name}
-          </span>
+          <Logo variant={overHero ? "dark" : "light"} size={overHero ? 56 : 48} />
         </Link>
 
         {/* Desktop links */}
@@ -57,15 +58,29 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600",
-                  active
-                    ? "text-navy-700"
-                    : "text-slate-600 hover:text-slate-900",
+                  "relative rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors duration-200",
+                  overHero
+                    ? active
+                      ? "text-white"
+                      : "text-white/80 hover:text-white"
+                    : active
+                      ? "bg-navy-50 text-navy-700"
+                      : "text-slate-700 hover:bg-slate-100 hover:text-navy-800",
                 )}
               >
                 {link.label}
+                {/* Active marker */}
+                {active && (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full",
+                      overHero ? "bg-saffron-400" : "bg-navy-600",
+                    )}
+                  />
+                )}
               </Link>
             );
           })}
@@ -82,24 +97,27 @@ export function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden"
+          className={cn(
+            "inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors md:hidden",
+            overHero ? "text-white hover:bg-white/10" : "text-slate-700 hover:bg-slate-100",
+          )}
         >
           <span className="relative flex h-4 w-5 flex-col justify-between">
             <span
               className={cn(
-                "h-0.5 w-full rounded bg-current transition-transform",
+                "h-0.5 w-full rounded bg-current transition-all duration-300",
                 open && "translate-y-[7px] rotate-45",
               )}
             />
             <span
               className={cn(
-                "h-0.5 w-full rounded bg-current transition-opacity",
+                "h-0.5 w-full rounded bg-current transition-all duration-300",
                 open && "opacity-0",
               )}
             />
             <span
               className={cn(
-                "h-0.5 w-full rounded bg-current transition-transform",
+                "h-0.5 w-full rounded bg-current transition-all duration-300",
                 open && "-translate-y-[7px] -rotate-45",
               )}
             />
@@ -108,31 +126,37 @@ export function Navbar() {
       </nav>
 
       {/* Mobile menu */}
-      {open && (
-        <div className="border-t border-slate-200 bg-white md:hidden">
-          <div className="space-y-1 px-6 py-4">
-            {navLinks.map((link) => (
+      <div
+        className={cn(
+          "overflow-hidden border-t bg-white transition-all duration-300 md:hidden",
+          open ? "max-h-96 border-slate-200" : "max-h-0 border-transparent",
+        )}
+      >
+        <div className="space-y-1 px-6 py-4">
+          {navLinks.map((link) => {
+            const active = pathname === link.href;
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                className={cn(
+                  "block rounded-lg px-3 py-2.5 text-base font-medium transition-colors",
+                  active
+                    ? "bg-navy-50 text-navy-700"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
+                )}
               >
                 {link.label}
               </Link>
-            ))}
-            <div className="pt-2">
-              <Button
-                variant="accent"
-                size="md"
-                href="/get-involved"
-                className="w-full"
-              >
-                Join
-              </Button>
-            </div>
+            );
+          })}
+          <div className="pt-2">
+            <Button variant="accent" size="md" href="/get-involved" className="w-full">
+              Join
+            </Button>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

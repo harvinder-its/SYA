@@ -1,4 +1,4 @@
-// TODO: PENDING — final copy for the three core values.
+// The three things we actually run on. Written in plain voice, not corporate.
 export interface Value {
   title: string;
   description: string;
@@ -7,21 +7,21 @@ export interface Value {
 
 export const values: Value[] = [
   {
-    title: "Service",
+    title: "Seva",
     description:
-      "Seva is at the heart of who we are. We show up for people in need — through food drives, shelter work, and hands-on community care.",
+      "Service first, always. Whether it's a food drive on a Saturday or sitting with an elder who's had a rough week, we show up with our hands, not just our hearts.",
     icon: "seva",
   },
   {
     title: "Leadership",
     description:
-      "We develop confident, capable young Sikhs who lead in school, work, and the community — and lift others as they grow.",
+      "We're building the next generation of Sikh leaders — the kind who don't wait to be asked. They plan, they lead, and they take the team with them.",
     icon: "leadership",
   },
   {
     title: "Community",
     description:
-      "We build a supportive, nationwide family where every member belongs, learns, and grows together.",
+      "You're not the only Sikh on your campus or in your town. We make that clear. Big or small, every member has a seat at the table and a family that shows up.",
     icon: "community",
   },
 ];
