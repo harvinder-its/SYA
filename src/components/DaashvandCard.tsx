@@ -3,64 +3,67 @@ import { DotOrnament } from "@/components/decor/DotOrnament";
 import { site } from "@/data/site";
 
 const amounts = [
-  { value: "$25", detail: "Seva supplies for one day" },
-  { value: "$50", detail: "Meals for a food drive" },
-  { value: "$100", detail: "Leadership workshop seat" },
+  { value: "$25", detail: "Langar for a day" },
+  { value: "$50", detail: "A seva food drive" },
+  { value: "$100", detail: "A youth leadership seat" },
 ];
 
 /**
- * A quiet, editorial donation card. Suggested amounts and a single CTA.
+ * A quiet, editorial daashvand card — the Sikh practice of setting aside
+ * the tenth part for the community. Suggested amounts and a single CTA.
  * The CTA currently opens the org's mailto inbox; when a real payment
  * processor is wired up, swap `externalHref` for the payment link.
  */
-export function DonationCard() {
+export function DaashvandCard() {
   return (
     <section className="parchment">
       <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-        <div className="grid gap-12 lg:grid-cols-[1fr_26rem] lg:gap-20 lg:items-start">
-          {/* Left: why give */}
+        <div className="grid gap-12 lg:grid-cols-[1fr_26rem] lg:items-start lg:gap-20">
+          {/* Left: what daashvand means here */}
           <div>
             <div className="flex items-center gap-3">
               <DotOrnament />
               <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-rust-600">
-                Support the work
+                <span className="font-gurmukhi normal-case tracking-normal">ਦਸਵੰਦ</span>
+                <span className="ml-2">· Daashvand</span>
               </p>
             </div>
             <h2 className="mt-5 font-display text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
-              Every dollar becomes service
+              Every daashvand becomes seva
             </h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">
-              SYA is member-funded, not grant-funded. What comes in goes
-              directly to seva days, youth leadership, and the food drives
-              that keep our communities connected.
+              In the Sikh tradition, daashvand is the tenth part we set
+              aside for the community. What comes in goes directly to seva
+              days, langar, and the youth leadership that keeps our
+              communities connected.
             </p>
             <ul className="mt-8 space-y-3">
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rust-500" />
                 <span className="text-sm leading-6 text-ink-600">
-                  100% of donations fund programs, not overhead
+                  100% of daashvand funds programs, not overhead
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rust-500" />
                 <span className="text-sm leading-6 text-ink-600">
-                  Quarterly receipts shared with every donor
+                  Quarterly receipts shared with every giver
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rust-500" />
                 <span className="text-sm leading-6 text-ink-600">
-                  Tax-deductible, 501(c)(3) status pending
+                  Tax-deductible; 501(c)(3) status pending
                 </span>
               </li>
             </ul>
           </div>
 
-          {/* Right: the gift card */}
+          {/* Right: the daashvand card */}
           <div className="rounded-3xl border border-cream-200 bg-white p-8 shadow-sm sm:p-10">
             <div className="flex items-baseline justify-between">
               <p className="font-display text-lg font-medium tracking-tight text-ink-900">
-                Make a gift
+                Share your daashvand
               </p>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-400">
                 One-time
@@ -71,7 +74,7 @@ export function DonationCard() {
                 <button
                   key={a.value}
                   type="button"
-                  aria-label={`Donate ${a.value} · ${a.detail}`}
+                  aria-label={`Offer ${a.value} daashvand · ${a.detail}`}
                   className="group flex flex-col items-center rounded-2xl border border-cream-200 bg-cream-50 px-3 py-4 transition-colors hover:border-rust-400 hover:bg-white focus-visible:outline-2 focus-visible:outline-rust-500"
                 >
                   <span className="font-display text-2xl font-medium text-ink-900 transition-colors group-hover:text-rust-600">
@@ -92,10 +95,10 @@ export function DonationCard() {
             <Button
               variant="accent"
               size="lg"
-              externalHref={`mailto:${site.email}?subject=Donation`}
+              externalHref={`mailto:${site.email}?subject=Daashvand`}
               className="mt-6 w-full"
             >
-              Give
+              Share daashvand
             </Button>
             <p className="mt-4 text-center text-xs leading-5 text-ink-400">
               {/* TODO: swap this note once a real payment processor is wired up */}

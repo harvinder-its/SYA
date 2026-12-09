@@ -10,7 +10,7 @@ import { site } from "@/data/site";
 import { communityPhotos } from "@/data/photos";
 import { Phulkari } from "@/components/decor/Phulkari";
 import { DotOrnament } from "@/components/decor/DotOrnament";
-import { DonationCard } from "@/components/DonationCard";
+import { DaashvandCard } from "@/components/DaashvandCard";
 
 export const metadata: Metadata = {
   title: site.shortName,
@@ -252,8 +252,8 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* DONATION */}
-      <DonationCard />
+      {/* DAASHVAND */}
+      <DaashvandCard />
     </>
   );
 }
