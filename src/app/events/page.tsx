@@ -11,7 +11,7 @@ export default function EventsPlaceholder() {
   return (
     <ComingSoon
       title="Events"
-      message="Our full events calendar — upcoming gatherings, service days, and past highlights — lands here next. You can preview a few upcoming events on the home page."
+      message="Our full events calendar: upcoming gatherings, service days, and past highlights, lands here next. You can preview a few upcoming events on the home page."
       actionLabel="Back to events preview"
       actionHref="/"
     />

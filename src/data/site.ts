@@ -8,11 +8,11 @@ export const site = {
   tagline:
     "Young Sikhs across America, coming together to serve, lead, and keep our faith alive.",
   mission:
-    "We're a group of young Sikhs who believe seva isn't a word on a poster — it's how we show up. Every project, every gathering, every late night planning a food drive, we're building a community that our elders started and our kids will carry forward.",
+    "We're a group of young Sikhs who believe seva isn't just a word on a poster; it's how we show up. Every project, every gathering, every late night planning a food drive, we're building a community that our elders started and our kids will carry forward.",
   aboutSummary:
-    "SYA is where the young ones of the Sikh community meet up — not just to celebrate, but to do the work. We organize seva, mentor newer generations, and make sure that where you live in America, you never have to be the only Sikh on your campus.",
+    "SYA is where the young ones of the Sikh community meet up: not just to celebrate, but to do the work. We organize seva, mentor newer generations, and make sure that where you live in America, you never have to be the only Sikh on your campus.",
   contactNote:
-    "Want to say hi, ask about volunteering, or share a project idea? Drop us a line — we read every message.",
+    "Want to say hi, ask about volunteering, or share a project idea? Drop us a line. We read every message.",
   email: "hello@sikhyouthofamerica.org",
   phone: "+1 (555) 000-0000",
   location: "United States",

@@ -7,21 +7,21 @@ type Size = "md" | "lg" | "sm";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-all duration-200 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-500 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust-500 " +
   "disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  // Solid deep-blue primary.
+  // Solid ink primary — quiet and confident on parchment.
   primary:
-    "bg-navy-700 text-white shadow-sm shadow-navy-900/20 hover:bg-navy-800 hover:shadow-md active:bg-navy-900",
-  // Saffron accent for key CTAs (Join / Volunteer).
+    "bg-ink-900 text-cream-50 shadow-sm shadow-ink-900/25 hover:bg-ink-950 hover:shadow-md active:bg-ink-800",
+  // Rust accent for key CTAs (Join / Volunteer) — the burnt-orange signature.
   accent:
-    "bg-saffron-500 text-white shadow-md shadow-saffron-500/25 hover:-translate-y-px hover:bg-saffron-600 hover:shadow-lg hover:shadow-saffron-500/30 active:translate-y-0",
+    "bg-rust-500 text-cream-50 shadow-md shadow-rust-700/25 hover:-translate-y-px hover:bg-rust-600 hover:shadow-lg hover:shadow-rust-700/30 active:translate-y-0",
   // Quiet outlined button.
   secondary:
-    "border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 hover:-translate-y-px",
+    "border border-cream-300 bg-white text-ink-700 hover:border-ink-300 hover:bg-cream-100 hover:-translate-y-px",
   ghost:
-    "text-navy-700 hover:bg-navy-50",
+    "text-ink-800 hover:bg-cream-100",
 };
 
 const sizes: Record<Size, string> = {

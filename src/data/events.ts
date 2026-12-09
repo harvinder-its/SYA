@@ -26,7 +26,7 @@ export const upcomingEvents: EventItem[] = [
     title: "National Youth Summit",
     location: "Chicago, USA",
     description:
-      "Our flagship annual gathering — leadership workshops, dharma panels, and networking for Sikh students across the country.",
+      "Our flagship annual gathering with leadership workshops, dharma panels, and networking for Sikh students across the country.",
   },
   {
     date: "2027-04-11",

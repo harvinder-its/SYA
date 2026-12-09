@@ -15,7 +15,7 @@ export const values: Value[] = [
   {
     title: "Leadership",
     description:
-      "We're building the next generation of Sikh leaders — the kind who don't wait to be asked. They plan, they lead, and they take the team with them.",
+      "We're building the next generation of Sikh leaders, the kind who don't wait to be asked. They plan, they lead, and they take the team with them.",
     icon: "leadership",
   },
   {

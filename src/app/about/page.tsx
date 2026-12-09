@@ -11,7 +11,7 @@ export default function AboutPlaceholder() {
   return (
     <ComingSoon
       title="About & Team"
-      message="Our mission, values, and leadership will live here. This page is on the way — in the meantime, explore what's live or get in touch."
+      message="Our mission, values, and leadership will live here. This page is on the way; in the meantime, explore what's live or get in touch."
       actionLabel="Get in touch"
       actionHref="/contact"
     />

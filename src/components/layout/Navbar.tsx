@@ -24,9 +24,9 @@ export function Navbar() {
     setOpen(false);
   }, [pathname]);
 
-  // Over the deep-blue hero (top of home, menu closed) the bar is transparent
-  // and links read white. Once scrolled — or when the mobile menu is open —
-  // the bar turns solid white and everything inverts to dark-on-white.
+  // Over the warm parchment hero (top of home, menu closed) the bar is
+  // transparent and links read ink. Once scrolled — or when the mobile menu
+  // is open — the bar turns solid cream and everything settles into dark-on-cream.
   const overHero = !scrolled && !open && pathname === "/";
 
   return (
@@ -35,7 +35,7 @@ export function Navbar() {
         "sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-300",
         overHero
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-slate-200/80 bg-white/90 shadow-[0_4px_24px_-12px_rgba(15,23,42,0.18)] backdrop-blur-xl",
+          : "border-b border-cream-200/80 bg-cream-50/90 shadow-[0_4px_24px_-12px_rgba(20,27,40,0.18)] backdrop-blur-xl",
       )}
     >
       <nav
@@ -44,10 +44,12 @@ export function Navbar() {
       >
         <Link
           href="/"
-          aria-label="Sikh Youth of America — home"
+          aria-label="Sikh Youth of America, home"
           className="rounded-lg transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          <Logo variant={overHero ? "dark" : "light"} size={overHero ? 56 : 48} />
+          {/* Both the warm hero and the scrolled cream bar are light surfaces,
+              so the navy "light" logo reads in both. */}
+          <Logo variant="light" size={overHero ? 56 : 48} />
         </Link>
 
         {/* Desktop links */}
@@ -63,11 +65,11 @@ export function Navbar() {
                   "relative rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors duration-200",
                   overHero
                     ? active
-                      ? "text-white"
-                      : "text-white/80 hover:text-white"
+                      ? "text-ink-900"
+                      : "text-ink-600/80 hover:text-ink-900"
                     : active
-                      ? "bg-navy-50 text-navy-700"
-                      : "text-slate-700 hover:bg-slate-100 hover:text-navy-800",
+                      ? "bg-cream-100 text-rust-600"
+                      : "text-ink-700 hover:bg-cream-100 hover:text-ink-900",
                 )}
               >
                 {link.label}
@@ -77,7 +79,7 @@ export function Navbar() {
                     aria-hidden
                     className={cn(
                       "absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full",
-                      overHero ? "bg-saffron-400" : "bg-navy-600",
+                      overHero ? "bg-rust-500" : "bg-ink-900",
                     )}
                   />
                 )}
@@ -99,7 +101,7 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           className={cn(
             "inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors md:hidden",
-            overHero ? "text-white hover:bg-white/10" : "text-slate-700 hover:bg-slate-100",
+            overHero ? "text-ink-900 hover:bg-cream-100" : "text-ink-800 hover:bg-cream-100",
           )}
         >
           <span className="relative flex h-4 w-5 flex-col justify-between">
@@ -128,8 +130,8 @@ export function Navbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          "overflow-hidden border-t bg-white transition-all duration-300 md:hidden",
-          open ? "max-h-96 border-slate-200" : "max-h-0 border-transparent",
+          "overflow-hidden border-t bg-cream-50 transition-all duration-300 md:hidden",
+          open ? "max-h-96 border-cream-200" : "max-h-0 border-transparent",
         )}
       >
         <div className="space-y-1 px-6 py-4">
@@ -142,8 +144,8 @@ export function Navbar() {
                 className={cn(
                   "block rounded-lg px-3 py-2.5 text-base font-medium transition-colors",
                   active
-                    ? "bg-navy-50 text-navy-700"
-                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
+                    ? "bg-cream-100 text-rust-600"
+                    : "text-ink-700 hover:bg-cream-100 hover:text-ink-900",
                 )}
               >
                 {link.label}

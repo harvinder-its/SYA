@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #faf8f2;
+  --foreground: #141b28;
 }
 
 @theme inline {
@@ -11,6 +11,35 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-gurmukhi: var(--font-anek), "Anek Gurmukhi", "Mukta", sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+
+  /* Warm ivory / cream — light page base, the calm "parchment" tone */
+  --color-cream-50: #faf8f2;
+  --color-cream-100: #f4efe4;
+  --color-cream-200: #ece3d2;
+  --color-cream-300: #ddcfb6;
+  --color-cream-400: #c9b896;
+
+  /* Rust / terracotta — burnt-orange CTA + accent, used with intent */
+  --color-rust-100: #f3ded1;
+  --color-rust-400: #c97a4a;
+  --color-rust-500: #b45a2a;
+  --color-rust-600: #9c4822;
+  --color-rust-700: #7f3a1e;
+
+  /* Ink — warm near-black blue, the quiet text color on parchment */
+  --color-ink-50: #eef1f4;
+  --color-ink-100: #dbe0e6;
+  --color-ink-200: #bcc4ce;
+  --color-ink-300: #949fac;
+  --color-ink-400: #6b7688;
+  --color-ink-500: #4d5a6e;
+  --color-ink-600: #394457;
+  --color-ink-700: #2a3346;
+  --color-ink-800: #1d2534;
+  --color-ink-900: #141b28;
+  --color-ink-950: #0d1119;
 
   /* Deep sapphire blue — primary brand blue */
   --color-navy-50: #eff4ff;
@@ -98,6 +127,23 @@ body {
 
 .animate-glow {
   animation: glow-pulse 7s ease-in-out infinite;
+}
+
+/* Gurmukhi display type — large, tight, and calm */
+.font-gurmukhi {
+  font-family: var(--font-gurmukhi);
+  font-feature-settings: "ss01" 1;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Warm parchment wash — the quiet gradient that carries the hero + section bases */
+.parchment {
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgba(180, 90, 42, 0.06), transparent 55%),
+    linear-gradient(180deg, var(--color-cream-50) 0%, #fffdf8 60%, var(--color-cream-50) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
