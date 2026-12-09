@@ -25,7 +25,7 @@ const anekGurmukhi = Anek_Gurmukhi({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sya-web.vercel.app"),
+  metadataBase: new URL("https://sikh-youth.vercel.app"),
   title: {
     default: `${site.name} · ${site.shortName}`,
     template: `%s | ${site.name}`,
