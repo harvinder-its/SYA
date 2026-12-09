@@ -21,7 +21,7 @@ export function ComingSoon({ title, message, actionLabel, actionHref }: ComingSo
           <span className="h-1.5 w-1.5 rounded-full bg-rust-500" />
           Coming soon
         </span>
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink-900 sm:text-5xl">
+        <h1 className="mt-6 font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
           {title}
         </h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-ink-500 sm:text-lg sm:leading-8">

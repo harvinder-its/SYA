@@ -10,6 +10,7 @@ import { site } from "@/data/site";
 import { communityPhotos } from "@/data/photos";
 import { Phulkari } from "@/components/decor/Phulkari";
 import { DotOrnament } from "@/components/decor/DotOrnament";
+import { DonationCard } from "@/components/DonationCard";
 
 export const metadata: Metadata = {
   title: site.shortName,
@@ -41,7 +42,7 @@ export default function Home() {
           </div>
 
           {/* English main title */}
-          <h1 className="mt-6 font-display text-5xl font-bold tracking-tight text-ink-900 sm:text-6xl md:text-7xl">
+          <h1 className="mt-5 font-display text-4xl font-medium tracking-tight text-ink-900 sm:text-5xl md:text-6xl">
             Sikh Youth of America
           </h1>
 
@@ -121,7 +122,7 @@ export default function Home() {
                 What guides us
               </p>
             </div>
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+            <h2 className="mt-5 font-display text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
               What we actually run on
             </h2>
             <p className="mt-4 text-base leading-7 text-ink-500">
@@ -141,7 +142,7 @@ export default function Home() {
                 </span>
                 <ValueIcon icon={v.icon} className="mt-1 hidden h-5 w-5 text-ink-400 sm:block" />
                 <div className="col-span-2 sm:col-auto">
-                  <h3 className="font-display text-lg font-bold tracking-tight text-ink-900 transition-colors group-hover:text-rust-600">
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-ink-900 transition-colors group-hover:text-rust-600">
                     {v.title}
                   </h3>
                   <p className="mt-2 max-w-2xl text-[15px] leading-7 text-ink-500">
@@ -198,7 +199,7 @@ export default function Home() {
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-rust-600">
                   Follow along
                 </p>
-                <p className="mt-3 font-display text-xl font-bold tracking-tight text-ink-900 sm:text-2xl">
+                <p className="mt-3 font-display text-xl font-medium tracking-tight text-ink-900 sm:text-2xl">
                   See what we're up to on Facebook
                 </p>
                 <p className="mt-2 max-w-md text-sm leading-6 text-ink-500">
@@ -226,7 +227,7 @@ export default function Home() {
             className="pointer-events-none absolute left-1/2 top-[-40%] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,122,74,0.25),transparent_60%)]"
           />
           <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center text-center">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">
               Come do something with us
             </h2>
             <p className="mt-4 text-base leading-7 text-cream-200">
@@ -250,6 +251,9 @@ export default function Home() {
           </div>
         </div>
       </Section>
+
+      {/* DONATION */}
+      <DonationCard />
     </>
   );
 }
