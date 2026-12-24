@@ -14,7 +14,7 @@ const notoGurmukhi = Noto_Serif_Gurmukhi({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sikh-youth.vercel.app"),
+  metadataBase: new URL("https://sya-seven.vercel.app"),
   title: {
     default: site.name,
     template: `%s | ${site.name}`,
