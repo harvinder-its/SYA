@@ -1,23 +1,23 @@
-// Central site config: organization name, mission, contact, and socials.
-// Copy is written in a warm, first-person voice so the site reads like
-// the community, not a template.
-
+// Central site config: organization details and links still owed by the client.
 export const site = {
   name: "Sikh Youth of America",
-  shortName: "SYA",
-  tagline:
-    "Young Sikhs across America, coming together to serve, lead, and keep our faith alive.",
-  mission:
-    "We're a group of young Sikhs who believe seva isn't just a word on a poster; it's how we show up. Every project, every gathering, every late night planning a food drive, we're building a community that our elders started and our kids will carry forward.",
-  aboutSummary:
-    "SYA is where the young ones of the Sikh community meet up: not just to celebrate, but to do the work. We organize seva, mentor newer generations, and make sure that where you live in America, you never have to be the only Sikh on your campus.",
-  contactNote:
-    "Want to say hi, ask about volunteering, or share a project idea? Drop us a line. We read every message.",
-  email: "hello@sikhyouthofamerica.org",
-  phone: "+1 (555) 000-0000",
-  location: "United States",
-  socials: {
-    facebook: "https://www.facebook.com/people/Sikh-youth-of-America/",
-    instagram: "https://www.instagram.com/sikhyouthofamerica",
-  },
-} as const;
+  nameGurmukhi: "ਸਿੱਖ ਯੂਥ ਆਫ ਅਮਰੀਕਾ",
+  summary:
+    "Awakening and mobilizing the sangat around the sovereignty Guru Sahib bestowed upon the Khalsa Panth.",
+  mottoGurmukhi: "ਗਰੀਬ ਦੀ ਰੱਖਿਆ, ਜਰਵਾਣੇ ਦੀ ਭੱਖਿਆ",
+  email: "info@sikhyouthamerica.org",
+  // TODO: PENDING. The client's Instagram profile URL. While null, Instagram
+  // links are hidden across the site.
+  instagram: null as string | null,
+  // TODO: PENDING. Public link of the volunteer Google Form
+  // (https://docs.google.com/forms/d/e/.../viewform). While null, the page
+  // offers email sign-up instead.
+  volunteerFormUrl: null as string | null,
+};
+
+/** "Sample" tags on stand-in events, roles and history. Hide them only for a demo. */
+export const showSampleTags = true;
+
+export const mailto = (subject: string, body?: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}` +
+  (body ? `&body=${encodeURIComponent(body)}` : "");
